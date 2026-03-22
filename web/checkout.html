@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — CyanShop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.checkout-layout { display:grid; grid-template-columns:1fr 420px; gap:32px; padding:40px 0 80px; align-items:start; }
+.checkout-card { background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-lg); padding:28px; margin-bottom:20px; }
+.checkout-card h3 { font-size:1rem; font-weight:700; margin-bottom:20px; display:flex; align-items:center; gap:10px; }
+.checkout-card h3 .step-num { width:28px; height:28px; background:var(--primary); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; flex-shrink:0; }
+.checkout-card h3 .step-check { width:28px; height:28px; background:var(--success); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.form-row.col3 { grid-template-columns:2fr 1fr 1fr; }
+.form-group { display:flex; flex-direction:column; gap:5px; }
+.form-group label { font-size:12px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; }
+.form-group input, .form-group select {
+  padding:12px 14px; border:1.5px solid var(--border);
+  border-radius:var(--radius-md); font-size:14px;
+  color:var(--text); background:var(--bg);
+  transition:all var(--t2);
+}
+.form-group input:focus, .form-group select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(0,188,212,.12); }
+.form-group input.error { border-color:var(--error); }
+.form-error { font-size:11px; color:var(--error); margin-top:3px; }
+.payment-method { border:1.5px solid var(--border); border-radius:var(--radius-md); padding:16px; margin-bottom:10px; cursor:pointer; transition:all var(--t2); display:flex; align-items:center; gap:14px; }
+.payment-method:hover { border-color:var(--primary); background:var(--primary-soft); }
+.payment-method.active { border-color:var(--primary); background:var(--primary-soft); }
+.payment-method input[type=radio] { accent-color:var(--primary); width:18px; height:18px; flex-shrink:0; }
+.pm-icon { font-size:28px; }
+.pm-info strong { display:block; font-size:14px; font-weight:700; }
+.pm-info span { font-size:12px; color:var(--text-muted); }
+.pm-badge { margin-left:auto; background:var(--success-bg); color:var(--success); padding:3px 8px; border-radius:var(--radius-full); font-size:11px; font-weight:700; }
+.payment-detail { padding:16px; background:var(--bg-muted); border-radius:var(--radius-md); margin-top:4px; display:none; }
+.payment-detail.show { display:block; }
+.pix-qr { text-align:center; padding:20px; }
+.pix-qr .qr-box { width:180px; height:180px; background:#fff; border:2px solid var(--border); border-radius:var(--radius-md); margin:0 auto 16px; display:flex; align-items:center; justify-content:center; font-size:2rem; color:var(--text-muted); }
+.pix-code { background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-sm); padding:10px 14px; font-size:12px; font-family:monospace; word-break:break-all; margin-top:10px; }
+.installments-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
+.installment-opt { padding:10px; border:1.5px solid var(--border); border-radius:var(--radius-sm); text-align:center; cursor:pointer; transition:all var(--t2); }
+.installment-opt:hover, .installment-opt.active { border-color:var(--primary); background:var(--primary-soft); }
+.installment-opt strong { display:block; font-size:14px; color:var(--primary-dark); }
+.installment-opt span { font-size:11px; color:var(--text-muted); }
+.order-summary { position:sticky; top:90px; }
+.order-items-list { max-height:320px; overflow-y:auto; margin-bottom:16px; }
+.order-item { display:flex; gap:12px; padding:10px 0; border-bottom:1px solid var(--border-soft); }
+.order-item-img { width:60px; height:60px; background:var(--bg-muted); border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center; font-size:1.8rem; flex-shrink:0; }
+.order-item-info { flex:1; }
+.order-item-name { font-size:13px; font-weight:600; line-height:1.3; }
+.order-item-brand { font-size:11px; color:var(--text-muted); }
+.order-item-qty { font-size:12px; color:var(--text-muted); margin-top:4px; }
+.order-item-price { font-size:14px; font-weight:800; color:var(--primary-dark); flex-shrink:0; }
+.order-totals .row { display:flex; justify-content:space-between; padding:8px 0; font-size:14px; border-bottom:1px solid var(--border-soft); }
+.order-totals .row:last-child { border:none; font-size:18px; font-weight:800; padding-top:14px; }
+.order-totals .row:last-child .v { color:var(--primary); font-size:22px; }
+.security-chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+.sec-chip { display:flex; align-items:center; gap:5px; font-size:11px; color:var(--text-muted); background:var(--bg-muted); padding:4px 10px; border-radius:var(--radius-full); }
+.btn-place { width:100%; padding:16px; background:var(--primary); color:#fff; border-radius:var(--radius-full); font-weight:800; font-size:16px; margin-top:16px; transition:all var(--t2); box-shadow:var(--shadow-cyan); }
+.btn-place:hover { background:var(--primary-dark); transform:translateY(-2px); box-shadow:var(--shadow-cyan-lg); }
+.btn-place:disabled { opacity:0.6; cursor:not-allowed; transform:none; }
+@media (max-width:900px) { .checkout-layout { grid-template-columns:1fr; } .order-summary { position:static; } }
+</style>
+</head>
+<body>
+<!-- HEADER SIMPLES -->
+<header class="site-header" style="position:sticky;top:0">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;height:70px">
+      <a href="index.html" class="logo">
+        <div class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+        CyanShop
+      </a>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:18px">🔒</span>
+        <span style="font-size:14px;font-weight:600;color:var(--success)">Compra 100% segura</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:12px;color:var(--text-muted)">Precisa de ajuda?</span>
+        <a href="#" style="font-size:13px;color:var(--primary);font-weight:600">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- STEPS -->
+<div style="background:var(--bg-muted);border-bottom:1px solid var(--border);padding:14px 0">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:0">
+      <div id="step1ind" class="flex-center" style="gap:8px;font-size:13px;font-weight:600;color:var(--primary)">
+        <div style="width:28px;height:28px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800">1</div> Endereço
+      </div>
+      <div style="flex:1;height:2px;background:var(--border);margin:0 12px"></div>
+      <div id="step2ind" class="flex-center" style="gap:8px;font-size:13px;font-weight:600;color:var(--text-muted)">
+        <div style="width:28px;height:28px;background:var(--n200);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--text-muted)">2</div> Pagamento
+      </div>
+      <div style="flex:1;height:2px;background:var(--border);margin:0 12px"></div>
+      <div class="flex-center" style="gap:8px;font-size:13px;font-weight:600;color:var(--text-muted)">
+        <div style="width:28px;height:28px;background:var(--n200);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--text-muted)">3</div> Confirmação
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+<div class="container">
+<div class="checkout-layout">
+
+  <!-- LEFT: FORMS -->
+  <div>
+    <!-- ENDEREÇO -->
+    <div class="checkout-card" id="addressCard">
+      <h3><span class="step-num">1</span> Endereço de entrega</h3>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nome *</label>
+            <input type="text" id="fNome" placeholder="Seu nome">
+          </div>
+          <div class="form-group">
+            <label>Sobrenome *</label>
+            <input type="text" id="fSobrenome" placeholder="Sobrenome">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>E-mail *</label>
+            <input type="email" id="fEmail" placeholder="seu@email.com">
+          </div>
+          <div class="form-group">
+            <label>Telefone / WhatsApp *</label>
+            <input type="tel" id="fTel" placeholder="(11) 99999-9999">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>CPF *</label>
+            <input type="text" id="fCpf" placeholder="000.000.000-00" maxlength="14">
+          </div>
+          <div class="form-group">
+            <label>CEP *</label>
+            <input type="text" id="fCep" placeholder="00000-000" maxlength="9" oninput="fetchCep(this.value)">
+          </div>
+        </div>
+        <div class="form-row col3">
+          <div class="form-group">
+            <label>Rua / Logradouro *</label>
+            <input type="text" id="fRua" placeholder="Nome da rua">
+          </div>
+          <div class="form-group">
+            <label>Número *</label>
+            <input type="text" id="fNum" placeholder="Ex: 123">
+          </div>
+          <div class="form-group">
+            <label>Complemento</label>
+            <input type="text" id="fComp" placeholder="Apto, sala...">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Bairro *</label>
+            <input type="text" id="fBairro" placeholder="Bairro">
+          </div>
+          <div class="form-group">
+            <label>Cidade *</label>
+            <input type="text" id="fCidade" placeholder="Cidade">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Estado *</label>
+            <select id="fEstado">
+              <option value="">Selecione...</option>
+              <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+              <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+              <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+              <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+              <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+              <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+              <option selected>SP</option><option>SE</option><option>TO</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tipo de entrega</label>
+            <select id="fFrete" onchange="updateFreight()">
+              <option value="0">Frete grátis — 5 a 7 dias úteis</option>
+              <option value="14.90">Frete normal — R$14,90 (3 a 5 dias)</option>
+              <option value="29.90">Frete expresso — R$29,90 (24 horas)</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="goToPayment()">Continuar para pagamento →</button>
+      </div>
+    </div>
+
+    <!-- PAGAMENTO -->
+    <div class="checkout-card" id="paymentCard" style="opacity:0.4;pointer-events:none">
+      <h3><span class="step-num" id="step2num">2</span> Forma de pagamento</h3>
+
+      <!-- PIX -->
+      <div class="payment-method active" onclick="selectPM('pix',this)">
+        <input type="radio" name="pm" value="pix" checked>
+        <span class="pm-icon">⚡</span>
+        <div class="pm-info"><strong>PIX</strong><span>Aprovação instantânea · até 10% de desconto</span></div>
+        <span class="pm-badge">Recomendado</span>
+      </div>
+      <div class="payment-detail show" id="pm-pix">
+        <div class="pix-qr">
+          <div class="qr-box">📱<br><span style="font-size:11px">QR Code aparece<br>ao confirmar</span></div>
+          <p style="font-size:13px;color:var(--text-muted)">Escaneie o QR Code ou copie o código PIX no seu banco</p>
+          <div class="pix-code" id="pixCode">00020126580014BR.GOV.BCB.PIX0136cyanshop@banco.com.br5204000053039865802BR5924CYANSHOP COMERCIO DIGITAL6009SAO PAULO62070503***63041234</div>
+          <button onclick="copyPix()" class="btn btn-outline btn-sm" style="margin-top:10px">📋 Copiar código PIX</button>
+        </div>
+      </div>
+
+      <!-- CARTÃO CRÉDITO -->
+      <div class="payment-method" onclick="selectPM('credit',this)">
+        <input type="radio" name="pm" value="credit">
+        <span class="pm-icon">💳</span>
+        <div class="pm-info"><strong>Cartão de crédito</strong><span>Parcele em até 12x sem juros</span></div>
+      </div>
+      <div class="payment-detail" id="pm-credit">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="form-group"><label>Número do cartão</label><input type="text" placeholder="0000 0000 0000 0000" maxlength="19" oninput="fmtCard(this)"></div>
+          <div class="form-row">
+            <div class="form-group"><label>Nome impresso</label><input type="text" placeholder="Como no cartão"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Validade</label><input type="text" placeholder="MM/AA" maxlength="5" oninput="fmtExpiry(this)"></div>
+            <div class="form-group"><label>CVV</label><input type="text" placeholder="123" maxlength="4"></div>
+          </div>
+          <div>
+            <label style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase">Parcelas</label>
+            <div class="installments-grid" id="installmentsGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOLETO -->
+      <div class="payment-method" onclick="selectPM('boleto',this)">
+        <input type="radio" name="pm" value="boleto">
+        <span class="pm-icon">📄</span>
+        <div class="pm-info"><strong>Boleto bancário</strong><span>Aprovação em 1-3 dias úteis</span></div>
+      </div>
+      <div class="payment-detail" id="pm-boleto">
+        <p style="font-size:13px;color:var(--text-muted)">⚠️ O boleto será gerado após confirmar o pedido. Prazo de pagamento: 3 dias úteis. O pedido é separado após a confirmação do pagamento.</p>
+      </div>
+
+      <!-- MERCADOPAGO -->
+      <div class="payment-method" onclick="selectPM('mp',this)">
+        <input type="radio" name="pm" value="mp">
+        <span class="pm-icon">🔵</span>
+        <div class="pm-info"><strong>MercadoPago</strong><span>Parcelamento e saldo MP</span></div>
+      </div>
+      <div class="payment-detail" id="pm-mp">
+        <p style="font-size:13px;color:var(--text-muted)">Você será redirecionado para o MercadoPago para finalizar o pagamento com segurança.</p>
+        <button class="btn btn-primary btn-sm" style="margin-top:10px" onclick="openMP()">Pagar com MercadoPago →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: ORDER SUMMARY -->
+  <div class="order-summary">
+    <div class="checkout-card">
+      <h3 style="margin-bottom:16px">Resumo do pedido</h3>
+      <div class="order-items-list" id="orderItems"><p style="color:var(--text-muted);font-size:14px">Carregando...</p></div>
+      <div class="order-totals" id="orderTotals"></div>
+      <div class="security-chips">
+        <span class="sec-chip">🔒 SSL</span>
+        <span class="sec-chip">✅ Pagamento seguro</span>
+        <span class="sec-chip">📦 30 dias de troca</span>
+      </div>
+      <button class="btn-place" id="placeOrderBtn" onclick="placeOrder()">
+        🔒 Confirmar pedido
+      </button>
+      <p style="font-size:11px;color:var(--text-muted);text-align:center;margin-top:10px">Ao confirmar, você concorda com nossos <a href="#" style="color:var(--primary)">Termos de uso</a></p>
+    </div>
+
+    <!-- CUPOM -->
+    <div class="checkout-card">
+      <h3 style="margin-bottom:12px;font-size:.9rem">🎁 Cupom de desconto</h3>
+      <div style="display:flex;gap:8px">
+        <input type="text" id="couponInput" placeholder="Código do cupom" style="flex:1;padding:10px 14px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:14px;color:var(--text);background:var(--bg)">
+        <button onclick="applyCoupon()" class="btn btn-primary btn-sm">Aplicar</button>
+      </div>
+      <p id="couponMsg" style="font-size:12px;margin-top:6px;color:var(--text-muted)"></p>
+    </div>
+  </div>
+
+</div>
+</div>
+</main>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+const checkCart = JSON.parse(localStorage.getItem('cs_checkout_cart') || localStorage.getItem('cs_cart') || '[]');
+const COUPONS_CK = { 'CYAN15':{type:'percent',value:15}, 'FRETE0':{type:'ship'}, 'BEMVINDO':{type:'percent',value:20} };
+let checkCoupon = null;
+let freteVal = 0;
+let pmActive = 'pix';
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderOrderSummary();
+  renderInstallments();
+});
+
+function renderOrderSummary() {
+  const itemsEl  = document.getElementById('orderItems');
+  const totalsEl = document.getElementById('orderTotals');
+  if (!checkCart.length) { itemsEl.innerHTML = '<p style="color:var(--text-muted)">Carrinho vazio</p>'; return; }
+  itemsEl.innerHTML = checkCart.map(i => `
+    <div class="order-item">
+      <div class="order-item-img">${i.emoji}</div>
+      <div class="order-item-info">
+        <div class="order-item-name">${i.name}</div>
+        <div class="order-item-brand">${i.brand}</div>
+        <div class="order-item-qty">Qtd: ${i.qty}</div>
+      </div>
+      <div class="order-item-price">${BR.format(i.price * i.qty)}</div>
+    </div>`).join('');
+  updateTotals();
+}
+
+function updateTotals() {
+  const totalsEl = document.getElementById('orderTotals');
+  const sub = checkCart.reduce((s,i) => s + i.price * i.qty, 0);
+  const disc = checkCoupon ? (checkCoupon.type==='percent' ? sub * checkCoupon.value/100 : 0) : 0;
+  const total = sub + freteVal - disc;
+  totalsEl.innerHTML = `
+    <div class="row"><span>Subtotal</span><span class="v">${BR.format(sub)}</span></div>
+    <div class="row"><span>Frete</span><span class="v" style="color:${freteVal===0?'var(--success)':'inherit'}">${freteVal===0?'Grátis 🎉':BR.format(freteVal)}</span></div>
+    ${disc>0?`<div class="row"><span>Desconto cupom</span><span class="v" style="color:var(--error)">- ${BR.format(disc)}</span></div>`:''}
+    <div class="row"><span>Total</span><span class="v">${BR.format(total)}</span></div>`;
+  renderInstallments(total);
+}
+
+function renderInstallments(total) {
+  const grid = document.getElementById('installmentsGrid');
+  if (!grid) return;
+  const t = total || checkCart.reduce((s,i) => s + i.price * i.qty, 0);
+  const opts = [1,2,3,4,6,12];
+  grid.innerHTML = opts.map((n,idx) => `
+    <div class="installment-opt ${idx===0?'active':''}" onclick="selectInstall(this)">
+      <strong>${n}x de ${BR.format(t/n)}</strong>
+      <span>${n===1?'à vista':n<=6?'sem juros':'2,99% a.m.'}</span>
+    </div>`).join('');
+}
+
+function selectInstall(el) {
+  document.querySelectorAll('.installment-opt').forEach(e => e.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function updateFreight() {
+  freteVal = parseFloat(document.getElementById('fFrete')?.value || 0);
+  updateTotals();
+}
+
+function fetchCep(cep) {
+  cep = cep.replace(/\D/g,'');
+  if (cep.length === 8) {
+    fetch(`https://viacep.com.br/ws/${cep}/json/`)
+      .then(r => r.json()).then(d => {
+        if (!d.erro) {
+          document.getElementById('fRua').value    = d.logradouro || '';
+          document.getElementById('fBairro').value = d.bairro || '';
+          document.getElementById('fCidade').value = d.localidade || '';
+          document.getElementById('fEstado').value = d.uf || 'SP';
+        }
+      }).catch(() => {});
+  }
+}
+
+function goToPayment() {
+  const fields = ['fNome','fSobrenome','fEmail','fTel','fCpf','fCep','fRua','fNum','fBairro','fCidade'];
+  let ok = true;
+  fields.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el || !el.value.trim()) { el?.classList.add('error'); ok=false; }
+    else el?.classList.remove('error');
+  });
+  if (!ok) { showToast('⚠️','Campos obrigatórios','Preencha todos os campos marcados','warning'); return; }
+  document.getElementById('paymentCard').style.cssText = '';
+  document.getElementById('step2ind').style.color = 'var(--primary)';
+  document.getElementById('step2ind').querySelector('div').style.background = 'var(--primary)';
+  document.getElementById('step2ind').querySelector('div').style.color = '#fff';
+  document.getElementById('paymentCard').scrollIntoView({ behavior:'smooth' });
+}
+
+function selectPM(pm, el) {
+  pmActive = pm;
+  document.querySelectorAll('.payment-method').forEach(e => e.classList.remove('active'));
+  document.querySelectorAll('.payment-detail').forEach(e => e.classList.remove('show'));
+  el.classList.add('active');
+  el.querySelector('input[type=radio]').checked = true;
+  document.getElementById(`pm-${pm}`)?.classList.add('show');
+}
+
+function copyPix() {
+  const code = document.getElementById('pixCode')?.textContent;
+  navigator.clipboard.writeText(code || '').then(() => showToast('📋','Copiado!','Código PIX copiado para a área de transferência','success'));
+}
+
+function openMP() {
+  showToast('🔵','MercadoPago','Redirecionando para pagamento seguro...','info');
+  setTimeout(() => window.open('https://www.mercadopago.com.br', '_blank'), 1500);
+}
+
+function fmtCard(el) {
+  let v = el.value.replace(/\D/g,'').substring(0,16);
+  el.value = v.replace(/(.{4})/g,'$1 ').trim();
+}
+function fmtExpiry(el) {
+  let v = el.value.replace(/\D/g,'');
+  if (v.length >= 2) v = v.substring(0,2) + '/' + v.substring(2,4);
+  el.value = v;
+}
+
+function applyCoupon() {
+  const code = document.getElementById('couponInput')?.value?.trim()?.toUpperCase();
+  const msgEl = document.getElementById('couponMsg');
+  if (!code) return;
+  const c = COUPONS_CK[code];
+  if (!c) { if(msgEl) msgEl.innerHTML = '<span style="color:var(--error)">❌ Cupom inválido ou expirado</span>'; return; }
+  checkCoupon = c;
+  if(msgEl) msgEl.innerHTML = `<span style="color:var(--success)">✅ Cupom aplicado! ${c.type==='percent'?c.value+'% OFF':'Frete grátis'}</span>`;
+  updateTotals();
+}
+
+function placeOrder() {
+  const btn = document.getElementById('placeOrderBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Processando...';
+  setTimeout(() => {
+    // Limpar carrinho
+    localStorage.removeItem('cs_cart');
+    localStorage.removeItem('cs_checkout_cart');
+    // Salvar pedido
+    const orderId = 'CS' + Date.now();
+    const order = { id: orderId, items: checkCart, pm: pmActive, total: checkCart.reduce((s,i)=>s+i.price*i.qty,0) + freteVal, date: new Date().toISOString(), status:'pendente' };
+    const orders = JSON.parse(localStorage.getItem('cs_orders') || '[]');
+    orders.unshift(order);
+    localStorage.setItem('cs_orders', JSON.stringify(orders));
+    window.location.href = `order-success.html?id=${orderId}`;
+  }, 2000);
+}
+</script>
+</body>
+</html>

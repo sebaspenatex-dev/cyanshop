@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3E5F5"/>
+      <stop offset="100%" stop-color="#F3E5F5" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6A1B9A" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#6A1B9A" stop-opacity="0.04"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#6A1B9A" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="400" height="400" fill="url(#bgGrad)"/>
+  
+  <!-- Decorative circles -->
+  <circle cx="340" cy="60" r="80" fill="#6A1B9A" opacity="0.06"/>
+  <circle cx="60" cy="340" r="60" fill="#6A1B9A" opacity="0.05"/>
+  
+  <!-- Product shape -->
+  <g filter="url(#shadow)">
+    
+    <ellipse cx="200" cy="290" rx="110" ry="18" fill="#6A1B9A" opacity=".15"/>
+    <path d="M90 260 Q90 200 130 185 L190 180 Q230 178 260 195 L300 230 Q310 250 290 265 L100 270 Q85 268 90 260 Z" fill="#6A1B9A" opacity=".85"/>
+    <path d="M130 185 L145 150 Q155 130 170 128 L200 125 Q220 125 225 140 L235 180" fill="#6A1B9A" opacity=".9"/>
+    <path d="M100 260 L290 265" stroke="white" stroke-width="3" opacity=".4"/>
+    <path d="M145 150 Q165 145 185 148" stroke="white" stroke-width="2" opacity=".5"/>
+    <!-- Laces -->
+    <path d="M155 210 L175 195 M170 220 L190 205 M185 230 L205 215" stroke="white" stroke-width="2" opacity=".4"/>
+  </g>
+  
+  <!-- Label chip -->
+  <rect x="14" y="14" width="60" height="26" rx="13" fill="#6A1B9A" opacity="0.9"/>
+  <text x="34" y="31" text-anchor="middle" font-size="11" fill="white" font-family="system-ui, sans-serif" font-weight="700">Tênis</text>
+</svg>

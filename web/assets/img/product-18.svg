@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3E5F5"/>
+      <stop offset="100%" stop-color="#F3E5F5" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A148C" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#4A148C" stop-opacity="0.04"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#4A148C" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="400" height="400" fill="url(#bgGrad)"/>
+  
+  <!-- Decorative circles -->
+  <circle cx="340" cy="60" r="80" fill="#4A148C" opacity="0.06"/>
+  <circle cx="60" cy="340" r="60" fill="#4A148C" opacity="0.05"/>
+  
+  <!-- Product shape -->
+  <g filter="url(#shadow)">
+    
+    <ellipse cx="200" cy="100" rx="38" ry="48" fill="#4A148C" opacity=".9"/>
+    <path d="M145 148 Q160 135 200 133 Q240 135 255 148 L270 370 Q200 385 130 370 Z" fill="#4A148C"/>
+    <!-- Knit texture lines -->
+    <path d="M145 170 Q200 165 255 170" stroke="white" stroke-width="1" opacity=".12" fill="none"/><path d="M145 186 Q200 181 255 186" stroke="white" stroke-width="1" opacity=".12" fill="none"/><path d="M145 202 Q200 197 255 202" stroke="white" stroke-width="1" opacity=".12" fill="none"/><path d="M145 218 Q200 213 255 218" stroke="white" stroke-width="1" opacity=".12" fill="none"/><path d="M145 234 Q200 229 255 234" stroke="white" stroke-width="1" opacity=".12" fill="none"/><path d="M145 250 Q200 245 255 250" stroke="white" stroke-width="1" opacity=".12" fill="none"/><path d="M145 266 Q200 261 255 266" stroke="white" stroke-width="1" opacity=".12" fill="none"/><path d="M145 282 Q200 277 255 282" stroke="white" stroke-width="1" opacity=".12" fill="none"/><path d="M145 298 Q200 293 255 298" stroke="white" stroke-width="1" opacity=".12" fill="none"/><path d="M145 314 Q200 309 255 314" stroke="white" stroke-width="1" opacity=".12" fill="none"/><path d="M145 330 Q200 325 255 330" stroke="white" stroke-width="1" opacity=".12" fill="none"/><path d="M145 346 Q200 341 255 346" stroke="white" stroke-width="1" opacity=".12" fill="none"/>
+    <path d="M180 340 L220 340" stroke="white" stroke-width="2" opacity=".3"/>
+  </g>
+  
+  <!-- Label chip -->
+  <rect x="14" y="14" width="116" height="26" rx="13" fill="#4A148C" opacity="0.9"/>
+  <text x="62" y="31" text-anchor="middle" font-size="11" fill="white" font-family="system-ui, sans-serif" font-weight="700">Vestido Midi</text>
+</svg>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">Produto — CyanShop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.product-detail-layout { display:grid; grid-template-columns:1fr 1fr; gap:48px; padding:48px 0 80px; align-items:start; }
+.gallery { position:sticky; top:90px; }
+.gallery-main { aspect-ratio:1; background:var(--bg-muted); border-radius:var(--radius-xl); display:flex; align-items:center; justify-content:center; font-size:10rem; margin-bottom:14px; overflow:hidden; border:1px solid var(--border); }
+.gallery-main img { width:100%; height:100%; object-fit:cover; }
+.gallery-thumbs { display:flex; gap:10px; }
+.gallery-thumb { width:72px; height:72px; border-radius:var(--radius-md); background:var(--bg-muted); cursor:pointer; border:2px solid transparent; transition:border-color var(--t2); display:flex; align-items:center; justify-content:center; font-size:2rem; overflow:hidden; }
+.gallery-thumb.active, .gallery-thumb:hover { border-color:var(--primary); }
+.gallery-thumb img { width:100%; height:100%; object-fit:cover; }
+.product-detail-info { padding-top:8px; }
+.pd-breadcrumb { font-size:13px; color:var(--text-muted); margin-bottom:16px; }
+.pd-breadcrumb a { color:var(--primary); }
+.pd-brand { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); }
+.pd-name { font-size:clamp(1.4rem,3vw,2rem); font-weight:800; line-height:1.2; margin:8px 0 16px; }
+.pd-rating { display:flex; align-items:center; gap:10px; margin-bottom:20px; }
+.pd-rating .stars { color:#FBBF24; font-size:18px; }
+.pd-rating span { font-size:14px; color:var(--text-muted); }
+.pd-rating a { font-size:13px; color:var(--primary); }
+.pd-price-wrap { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:8px; }
+.pd-price { font-size:2.4rem; font-weight:900; color:var(--primary-dark); }
+.pd-was { font-size:1.1rem; color:var(--text-light); text-decoration:line-through; }
+.pd-disc { background:var(--error); color:#fff; padding:4px 10px; border-radius:var(--radius-sm); font-size:14px; font-weight:800; }
+.pd-installment { font-size:13px; color:var(--success); font-weight:600; margin-bottom:20px; }
+.pd-divider { height:1px; background:var(--border); margin:20px 0; }
+.pd-opt-label { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted); margin-bottom:10px; }
+.pd-colors { display:flex; gap:10px; margin-bottom:20px; }
+.pd-color { width:34px; height:34px; border-radius:50%; cursor:pointer; border:3px solid transparent; transition:all var(--t2); }
+.pd-color.active, .pd-color:hover { border-color:var(--text); transform:scale(1.15); }
+.pd-sizes { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+.pd-size { min-width:48px; height:48px; padding:0 14px; border-radius:var(--radius-md); border:1.5px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:600; cursor:pointer; transition:all var(--t2); }
+.pd-size:hover { border-color:var(--primary); color:var(--primary); }
+.pd-size.active { background:var(--primary); border-color:var(--primary); color:#fff; }
+.pd-size.out { opacity:.4; cursor:not-allowed; text-decoration:line-through; }
+.pd-qty { display:flex; align-items:center; gap:12px; margin-bottom:24px; }
+.pd-qty-label { font-size:14px; font-weight:600; }
+.pd-qty-ctrl { display:flex; align-items:center; gap:8px; background:var(--bg-muted); border-radius:var(--radius-full); padding:4px; }
+.pd-qty-btn { width:36px; height:36px; border-radius:50%; border:1.5px solid var(--border); background:var(--bg); display:flex; align-items:center; justify-content:center; font-size:18px; transition:all var(--t2); }
+.pd-qty-btn:hover { border-color:var(--primary); color:var(--primary); }
+.pd-qty-num { width:48px; text-align:center; font-size:16px; font-weight:700; }
+.pd-stock { font-size:13px; color:var(--warning); font-weight:600; }
+.pd-actions { display:flex; flex-direction:column; gap:10px; }
+.pd-add { background:var(--primary); color:#fff; padding:16px; border-radius:var(--radius-full); font-size:16px; font-weight:800; transition:all var(--t2); box-shadow:var(--shadow-cyan); }
+.pd-add:hover { background:var(--primary-dark); transform:translateY(-2px); box-shadow:var(--shadow-cyan-lg); }
+.pd-buy { background:var(--n900); color:#fff; padding:16px; border-radius:var(--radius-full); font-size:16px; font-weight:800; transition:all var(--t2); }
+.pd-buy:hover { background:var(--n800); transform:translateY(-2px); }
+.pd-wish { border:1.5px solid var(--border); padding:14px; border-radius:var(--radius-full); font-size:14px; font-weight:700; transition:all var(--t2); }
+.pd-wish:hover, .pd-wish.active { border-color:var(--error); color:var(--error); background:var(--error-bg); }
+.pd-share { border:1.5px solid var(--border); padding:14px; border-radius:var(--radius-full); font-size:14px; font-weight:700; transition:all var(--t2); }
+.pd-share:hover { border-color:var(--primary); color:var(--primary); }
+.pd-benefits { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px; }
+.pd-benefit { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text-muted); }
+.pd-benefit strong { color:var(--text); }
+.pd-desc-section { margin-top:48px; }
+.tabs { display:flex; gap:0; border-bottom:1px solid var(--border); margin-bottom:24px; }
+.tab-btn { padding:12px 24px; font-size:14px; font-weight:600; color:var(--text-muted); border-bottom:2px solid transparent; transition:all var(--t2); cursor:pointer; }
+.tab-btn.active { color:var(--primary); border-color:var(--primary); }
+.tab-content { display:none; }
+.tab-content.active { display:block; }
+.pd-desc p { font-size:15px; line-height:1.8; color:var(--text-muted); margin-bottom:12px; }
+.pd-desc ul { padding-left:20px; margin-bottom:12px; }
+.pd-desc ul li { font-size:14px; color:var(--text-muted); margin-bottom:6px; }
+.review-item { padding:16px 0; border-bottom:1px solid var(--border-soft); }
+.review-header { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+.review-avatar { width:38px; height:38px; border-radius:50%; background:var(--primary-soft); display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:700; color:var(--primary); flex-shrink:0; }
+.review-meta strong { display:block; font-size:14px; font-weight:700; }
+.review-meta span { font-size:12px; color:var(--text-muted); }
+.review-stars { color:#FBBF24; font-size:14px; margin-left:auto; }
+.review-body { font-size:14px; color:var(--text-muted); line-height:1.6; }
+.review-verified { display:inline-flex; align-items:center; gap:4px; font-size:11px; color:var(--success); font-weight:600; margin-top:6px; }
+.related-section { padding:48px 0 60px; border-top:1px solid var(--border); }
+@media (max-width:900px) { .product-detail-layout { grid-template-columns:1fr; } .gallery { position:static; } }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+        CyanShop
+      </a>
+      <div class="header-search">
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input class="search-input" id="searchInput" type="search" placeholder="Buscar...">
+          <button class="search-btn-inner" onclick="performSearch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
+        </div>
+        <div class="search-drop" id="searchDrop"></div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-icon" onclick="toggleWish(product?.id)" id="wishBtnHeader"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="badge" id="wishBadge"></span></button>
+        <button class="btn-icon" onclick="toggleCart()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="badge" id="cartBadge"></span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="container">
+  <div class="product-detail-layout">
+
+    <!-- GALERIA -->
+    <div class="gallery">
+      <div class="gallery-main" id="galleryMain"></div>
+      <div class="gallery-thumbs" id="galleryThumbs"></div>
+    </div>
+
+    <!-- INFO -->
+    <div class="product-detail-info">
+      <div class="pd-breadcrumb">
+        <a href="index.html">Início</a> › <a href="products.html" id="bcCat">Produtos</a> › <span id="bcName">...</span>
+      </div>
+      <div class="pd-brand" id="pdBrand"></div>
+      <h1 class="pd-name" id="pdName">Carregando...</h1>
+      <div class="pd-rating">
+        <span class="stars" id="pdStars">★★★★★</span>
+        <span id="pdReviews">(0 avaliações)</span>
+        <span>·</span>
+        <span id="pdSold" style="color:var(--text-muted);font-size:13px"></span>
+        <a href="#reviews">Ver avaliações</a>
+      </div>
+      <div class="pd-price-wrap">
+        <span class="pd-price" id="pdPrice">R$0,00</span>
+        <span class="pd-was" id="pdWas" style="display:none"></span>
+        <span class="pd-disc" id="pdDisc" style="display:none"></span>
+      </div>
+      <div class="pd-installment" id="pdInstall"></div>
+      <div class="pd-divider"></div>
+
+      <!-- CORES -->
+      <div id="colorSection" style="display:none">
+        <div class="pd-opt-label">Cor: <span id="selectedColorName" style="color:var(--text);font-weight:700"></span></div>
+        <div class="pd-colors" id="pdColors"></div>
+        <div class="pd-divider"></div>
+      </div>
+
+      <!-- TAMANHOS -->
+      <div id="sizeSection" style="display:none">
+        <div class="pd-opt-label" style="display:flex;justify-content:space-between">
+          Tamanho: <span id="selectedSize" style="color:var(--primary);font-weight:700"></span>
+          <a href="#" style="font-size:12px;color:var(--primary)">Guia de tamanhos</a>
+        </div>
+        <div class="pd-sizes" id="pdSizes"></div>
+        <div class="pd-divider"></div>
+      </div>
+
+      <!-- QUANTIDADE -->
+      <div class="pd-qty">
+        <span class="pd-qty-label">Quantidade:</span>
+        <div class="pd-qty-ctrl">
+          <button class="pd-qty-btn" onclick="changeQty(-1)">−</button>
+          <span class="pd-qty-num" id="qtyNum">1</span>
+          <button class="pd-qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+        <span class="pd-stock" id="pdStock"></span>
+      </div>
+
+      <!-- AÇÕES -->
+      <div class="pd-actions">
+        <button class="pd-add" onclick="addToCartDetail()">🛒 Adicionar ao carrinho</button>
+        <button class="pd-buy" onclick="buyNow()">⚡ Comprar agora</button>
+        <div style="display:flex;gap:10px">
+          <button class="pd-wish" id="wishBtn" onclick="toggleWish()" style="flex:1">🤍 Favoritar</button>
+          <button class="pd-share" onclick="shareProduct()" style="flex:1">🔗 Compartilhar</button>
+        </div>
+      </div>
+
+      <!-- BENEFÍCIOS -->
+      <div class="pd-benefits" style="margin-top:20px">
+        <div class="pd-benefit">🚚 <span>Frete grátis<br><strong>Acima de R$99</strong></span></div>
+        <div class="pd-benefit">🔒 <span>Compra<br><strong>100% segura</strong></span></div>
+        <div class="pd-benefit">↩️ <span>Troca em<br><strong>até 30 dias</strong></span></div>
+        <div class="pd-benefit">💳 <span>12x sem juros<br><strong>no cartão</strong></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABS: DESCRIÇÃO / ESPECIFICAÇÕES / AVALIAÇÕES -->
+  <div class="pd-desc-section">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('desc',this)">Descrição</button>
+      <button class="tab-btn" onclick="openTab('specs',this)">Especificações</button>
+      <button class="tab-btn" onclick="openTab('reviews',this)" id="reviewsTab">Avaliações (0)</button>
+    </div>
+    <div id="desc" class="tab-content active pd-desc">
+      <p id="pdDesc">Carregando descrição...</p>
+    </div>
+    <div id="specs" class="tab-content">
+      <div id="pdSpecs" style="font-size:14px;color:var(--text-muted)">Especificações em breve.</div>
+    </div>
+    <div id="reviews" class="tab-content">
+      <div id="reviewsContainer"></div>
+      <div id="reviewForm" style="margin-top:24px">
+        <h3 style="font-size:1rem;margin-bottom:14px">Deixe sua avaliação</h3>
+        <div style="display:flex;gap:8px;margin-bottom:12px" id="ratingPicker">
+          <span style="font-size:13px;color:var(--text-muted)">Sua nota:</span>
+          ${[1,2,3,4,5].map(n => `<button onclick="pickRating(${n})" class="rating-star" data-r="${n}" style="font-size:22px;color:#CBD5E0;transition:color .2s">★</button>`).join('')}
+        </div>
+        <textarea id="reviewText" placeholder="Conte sua experiência com o produto..." style="width:100%;padding:12px;border:1.5px solid var(--border);border-radius:var(--radius-md);font-size:14px;resize:vertical;min-height:100px;font-family:inherit;color:var(--text);background:var(--bg)"></textarea>
+        <button onclick="submitReview()" class="btn btn-primary" style="margin-top:10px">Enviar avaliação</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RELACIONADOS -->
+  <section class="related-section">
+    <div class="section-head">
+      <h2 class="section-title">Você também pode <span>gostar</span></h2>
+    </div>
+    <div class="products-grid" id="relatedGrid"></div>
+  </section>
+</div>
+</main>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-head"><h3>Meu Carrinho</h3><button class="cart-close" onclick="toggleCart()">×</button></div>
+  <div class="cart-items" id="cartItemsList"></div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="cart-summary-row total-row"><span>Total</span><span class="val" id="cartTotal">R$0,00</span></div>
+    <button class="btn-checkout-main" onclick="goToCheckout()">🔒 Finalizar compra</button>
+  </div>
+</aside>
+<div class="toast-wrap" id="toastWrap"></div>
+
+<style>
+.rating-star.selected, .rating-star:hover { color:#FBBF24 !important; }
+</style>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+let product = null;
+let selectedColor = null, selectedSize = null, qty = 1, userRating = 0;
+
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(location.search);
+  const id     = parseInt(params.get('id'));
+  product      = window.PRODUCTS?.find(p => p.id === id);
+  if (!product) { document.getElementById('pdName').textContent = 'Produto não encontrado.'; return; }
+  renderProduct();
+});
+
+function renderProduct() {
+  const p = product;
+  document.title = `${p.name} — CyanShop`;
+  document.getElementById('pageTitle').textContent = `${p.name} — CyanShop`;
+  document.getElementById('bcCat').textContent = p.cat;
+  document.getElementById('bcCat').href = `products.html?cat=${p.cat}`;
+  document.getElementById('bcName').textContent = p.name;
+  document.getElementById('pdBrand').textContent = p.brand;
+  document.getElementById('pdName').textContent = p.name;
+  document.getElementById('pdStars').textContent = '★'.repeat(Math.floor(p.rating)) + '☆'.repeat(5-Math.floor(p.rating));
+  document.getElementById('pdReviews').textContent = `(${p.reviews.toLocaleString('pt-BR')} avaliações)`;
+  document.getElementById('pdSold').textContent = `${p.sold} vendidos`;
+  document.getElementById('pdPrice').textContent = BR.format(p.price);
+  document.getElementById('pdDesc').textContent = p.description || 'Descrição não disponível.';
+  document.getElementById('reviewsTab').textContent = `Avaliações (${p.reviews.toLocaleString('pt-BR')})`;
+  document.getElementById('pdInstall').textContent = `Em até 12x de ${BR.format(p.price/12)} sem juros`;
+  if (p.stock) document.getElementById('pdStock').textContent = `Apenas ${p.stock > 20 ? '' : p.stock + ' '}em estoque${p.stock <= 10 ? ' — corra!' : ''}`;
+  if (p.original) { document.getElementById('pdWas').textContent = BR.format(p.original); document.getElementById('pdWas').style.display=''; }
+  if (p.discount) { document.getElementById('pdDisc').textContent = `-${p.discount}%`; document.getElementById('pdDisc').style.display=''; }
+
+  // Galeria
+  const main   = document.getElementById('galleryMain');
+  const thumbs = document.getElementById('galleryThumbs');
+  if (p.img) {
+    main.innerHTML = `<img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover">`;
+    thumbs.innerHTML = `<div class="gallery-thumb active"><img src="${p.img}" alt="${p.name}"></div>` +
+      (p.colors.slice(0,3).map((_,i) => `<div class="gallery-thumb" style="background:var(--bg-muted)">${p.emoji}</div>`).join(''));
+  } else {
+    main.innerHTML = `<span style="font-size:9rem">${p.emoji}</span>`;
+    thumbs.innerHTML = `<div class="gallery-thumb active">${p.emoji}</div>`;
+  }
+
+  // Cores
+  if (p.colors.length) {
+    document.getElementById('colorSection').style.display='';
+    selectedColor = p.colors[0];
+    document.getElementById('pdColors').innerHTML = p.colors.map((c,i) =>
+      `<div class="pd-color ${i===0?'active':''}" style="background:${c}" onclick="selectColor('${c}',this)" title="${c}"></div>`
+    ).join('');
+  }
+
+  // Tamanhos
+  if (p.sizes.length) {
+    document.getElementById('sizeSection').style.display='';
+    document.getElementById('pdSizes').innerHTML = p.sizes.map((s,i) =>
+      `<button class="pd-size ${i===0?'active':''}" onclick="selectSize('${s}',this)">${s}</button>`
+    ).join('');
+    selectedSize = p.sizes[0];
+    document.getElementById('selectedSize').textContent = selectedSize;
+  }
+
+  // Wishlist
+  const inWish = CS.wish.includes(p.id);
+  const wb = document.getElementById('wishBtn');
+  if (inWish) { wb.textContent = '❤️ Favoritado'; wb.classList.add('active'); }
+
+  // Relacionados
+  const related = window.PRODUCTS?.filter(x => x.id !== p.id && x.cat === p.cat).slice(0,4) || [];
+  document.getElementById('relatedGrid').innerHTML = related.map(r => productCardHTML(r)).join('');
+
+  // Reviews mock
+  renderReviews();
+  addToRecent(p.id);
+}
+
+function selectColor(hex, el) {
+  selectedColor = hex;
+  document.querySelectorAll('.pd-color').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('selectedColorName').textContent = hex;
+}
+function selectSize(s, el) {
+  selectedSize = s;
+  document.querySelectorAll('.pd-size').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('selectedSize').textContent = s;
+}
+function changeQty(d) {
+  qty = Math.max(1, qty + d);
+  document.getElementById('qtyNum').textContent = qty;
+}
+function addToCartDetail() {
+  if (!product) return;
+  addToCart(product.id, qty);
+  if (!document.getElementById('cartSidebar').classList.contains('open')) toggleCart();
+}
+function buyNow() {
+  addToCartDetail();
+  goToCheckout();
+}
+function toggleWish(id) {
+  const pid = id || product?.id;
+  if (!pid) return;
+  const inWish = CS.wish.includes(pid);
+  if (inWish) { CS.wish = CS.wish.filter(i => i !== pid); showToast('💔','Removido','Produto removido dos favoritos','warning'); }
+  else { CS.wish.push(pid); showToast('❤️','Favorito!','Salvo nos favoritos','success'); }
+  localStorage.setItem('cs_wish', JSON.stringify(CS.wish));
+  updateWishUI();
+  const wb = document.getElementById('wishBtn');
+  if (wb) { wb.textContent = CS.wish.includes(pid) ? '❤️ Favoritado' : '🤍 Favoritar'; wb.classList.toggle('active', CS.wish.includes(pid)); }
+}
+function shareProduct() {
+  const url = location.href;
+  if (navigator.share) { navigator.share({ title: product?.name, url }); }
+  else { navigator.clipboard.writeText(url).then(() => showToast('🔗','Copiado!','Link copiado para a área de transferência','success')); }
+}
+function openTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function pickRating(n) {
+  userRating = n;
+  document.querySelectorAll('.rating-star').forEach(s => s.classList.toggle('selected', parseInt(s.dataset.r) <= n));
+}
+function submitReview() {
+  if (!userRating) { showToast('⚠️','Nota obrigatória','Escolha de 1 a 5 estrelas','warning'); return; }
+  const txt = document.getElementById('reviewText').value.trim();
+  if (!txt) { showToast('⚠️','Texto obrigatório','Escreva sua avaliação','warning'); return; }
+  showToast('✅','Avaliação enviada!','Obrigado pelo seu feedback','success');
+  document.getElementById('reviewText').value=''; userRating=0;
+  document.querySelectorAll('.rating-star').forEach(s=>s.classList.remove('selected'));
+}
+function renderReviews() {
+  const reviews = [
+    { name:'Ana Paula', r:5, text:'Produto incrível! Chegou antes do prazo e a qualidade é muito boa.', date:'15/01/2025', verified:true },
+    { name:'Carlos M.', r:4, text:'Muito bom! Só achei que poderia ter mais opções de cores.', date:'10/01/2025', verified:true },
+    { name:'Fernanda L.', r:5, text:'Amei! Já é o segundo que compro. Recomendo muito.', date:'05/01/2025', verified:false },
+  ];
+  document.getElementById('reviewsContainer').innerHTML = reviews.map(r => `
+    <div class="review-item">
+      <div class="review-header">
+        <div class="review-avatar">${r.name[0]}</div>
+        <div class="review-meta"><strong>${r.name}</strong><span>${r.date}</span></div>
+        <span class="review-stars">${'★'.repeat(r.r)}${'☆'.repeat(5-r.r)}</span>
+      </div>
+      <div class="review-body">${r.text}</div>
+      ${r.verified ? '<div class="review-verified">✅ Compra verificada</div>' : ''}
+    </div>`).join('');
+}
+</script>
+</body>
+</html>

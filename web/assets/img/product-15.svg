@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCE4EC"/>
+      <stop offset="100%" stop-color="#FCE4EC" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C62828" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#C62828" stop-opacity="0.04"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#C62828" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="400" height="400" fill="url(#bgGrad)"/>
+  
+  <!-- Decorative circles -->
+  <circle cx="340" cy="60" r="80" fill="#C62828" opacity="0.06"/>
+  <circle cx="60" cy="340" r="60" fill="#C62828" opacity="0.05"/>
+  
+  <!-- Product shape -->
+  <g filter="url(#shadow)">
+    
+    <path d="M130 90 L90 140 L120 155 L120 310 L280 310 L280 155 L310 140 L270 90 L230 105 Q200 120 170 105 Z" fill="#C62828" opacity=".85"/>
+    <path d="M170 105 Q200 135 230 105" stroke="white" stroke-width="2" fill="none" opacity=".4"/>
+    <!-- Bow/tie detail -->
+    <path d="M185 115 L200 125 L215 115 L200 110 Z" fill="white" opacity=".4"/>
+    <path d="M170 105 Q180 100 185 115 M230 105 Q220 100 215 115" fill="none" stroke="white" stroke-width="2" opacity=".3"/>
+  </g>
+  
+  <!-- Label chip -->
+  <rect x="14" y="14" width="60" height="26" rx="13" fill="#C62828" opacity="0.9"/>
+  <text x="34" y="31" text-anchor="middle" font-size="11" fill="white" font-family="system-ui, sans-serif" font-weight="700">Blusa</text>
+</svg>

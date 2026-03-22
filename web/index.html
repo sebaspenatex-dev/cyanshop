@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CyanShop — A maior loja de moda e tecnologia do Brasil. Até 70% OFF com frete grátis.">
+<meta name="theme-color" content="#00BCD4">
+<meta property="og:title" content="CyanShop — Moda & Tech">
+<meta property="og:description" content="Compre com segurança. Frete grátis acima de R$99. Parcele em até 12x.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icons/favicon.ico">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<title>CyanShop — Moda, Tech & Estilo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- BARRA DE NOTIFICAÇÃO -->
+<div class="notif-bar" id="notifBar">
+  🚚 Frete grátis acima de <strong>R$99</strong> · Use o cupom <strong>CYAN15</strong> e ganhe 15% OFF na primeira compra
+  <button class="notif-close" onclick="this.closest('.notif-bar').remove()">×</button>
+</div>
+
+<!-- HEADER -->
+<header class="site-header" id="siteHeader">
+  <div class="container">
+    <div class="header-inner">
+      <!-- Logo -->
+      <a href="index.html" class="logo">
+        <div class="logo-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        CyanShop
+      </a>
+
+      <!-- Nav desktop -->
+      <nav class="main-nav" id="mainNav">
+        <div class="nav-item">
+          <a href="products.html?cat=feminino" class="nav-link">
+            Feminino
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+          <div class="mega-drop">
+            <div class="mega-grid">
+              <div class="mega-col">
+                <h4>Roupas</h4>
+                <a href="products.html?cat=vestidos" class="mega-link">👗 Vestidos</a>
+                <a href="products.html?cat=blusas" class="mega-link">👚 Blusas</a>
+                <a href="products.html?cat=calcas" class="mega-link">👖 Calças</a>
+                <a href="products.html?cat=saias" class="mega-link">🩱 Saias</a>
+              </div>
+              <div class="mega-col">
+                <h4>Calçados</h4>
+                <a href="products.html?cat=sandalias" class="mega-link">👡 Sandálias</a>
+                <a href="products.html?cat=tenis" class="mega-link">👟 Tênis</a>
+                <a href="products.html?cat=botas" class="mega-link">👢 Botas</a>
+                <a href="products.html?cat=scarpin" class="mega-link">👠 Scarpin</a>
+              </div>
+              <div class="mega-col">
+                <h4>Acessórios</h4>
+                <a href="products.html?cat=bolsas" class="mega-link">👜 Bolsas</a>
+                <a href="products.html?cat=bijuterias" class="mega-link">💍 Bijuterias</a>
+                <a href="products.html?cat=oculos" class="mega-link">🕶️ Óculos</a>
+                <a href="products.html?cat=relogios" class="mega-link">⌚ Relógios</a>
+              </div>
+              <div class="mega-col">
+                <div class="mega-link-featured">
+                  <span>⚡ Flash Sale</span>
+                  <strong>Até 70% OFF em feminino</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="products.html?cat=masculino" class="nav-link">
+            Masculino
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+          <div class="mega-drop">
+            <div class="mega-grid">
+              <div class="mega-col">
+                <h4>Roupas</h4>
+                <a href="products.html?cat=camisas" class="mega-link">👔 Camisas</a>
+                <a href="products.html?cat=camisetas" class="mega-link">👕 Camisetas</a>
+                <a href="products.html?cat=calc-mas" class="mega-link">👖 Calças</a>
+                <a href="products.html?cat=shorts" class="mega-link">🩳 Shorts</a>
+              </div>
+              <div class="mega-col">
+                <h4>Calçados</h4>
+                <a href="products.html?cat=tenis-mas" class="mega-link">👟 Tênis</a>
+                <a href="products.html?cat=sapatenis" class="mega-link">👞 Sapatênis</a>
+                <a href="products.html?cat=botas-mas" class="mega-link">👢 Botas</a>
+                <a href="products.html?cat=chinelos" class="mega-link">🩴 Chinelos</a>
+              </div>
+              <div class="mega-col">
+                <h4>Acessórios</h4>
+                <a href="products.html?cat=cintos" class="mega-link">🪢 Cintos</a>
+                <a href="products.html?cat=bonés" class="mega-link">🧢 Bonés</a>
+                <a href="products.html?cat=rel-mas" class="mega-link">⌚ Relógios</a>
+                <a href="products.html?cat=carteiras" class="mega-link">👛 Carteiras</a>
+              </div>
+              <div class="mega-col">
+                <div class="mega-link-featured">
+                  <span>🔥 Tendência</span>
+                  <strong>Novidades toda semana</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="products.html?cat=beleza" class="nav-link">Beleza</a>
+        <a href="products.html?cat=tech" class="nav-link">Tech</a>
+        <a href="products.html?cat=casa" class="nav-link">Casa & Deco</a>
+        <a href="products.html?sale=flash" class="nav-link" style="color:var(--error);font-weight:700">⚡ Ofertas</a>
+      </nav>
+
+      <!-- Search + Actions -->
+      <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
+        <div class="header-search">
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input class="search-input" type="search" id="searchInput" placeholder="Buscar produtos, marcas..." autocomplete="off">
+            <button class="search-btn-inner" onclick="performSearch()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m21 21-4.35-4.35"/><circle cx="11" cy="11" r="8"/></svg>
+            </button>
+          </div>
+          <div class="search-drop" id="searchDrop"></div>
+        </div>
+
+        <div class="header-actions">
+          <!-- Favoritos -->
+          <button class="btn-icon" onclick="goTo('wishlist.html')" title="Favoritos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span class="badge" id="wishBadge">0</span>
+          </button>
+          <!-- Carrinho -->
+          <button class="btn-icon" onclick="toggleCart()" title="Carrinho">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span class="badge" id="cartBadge">0</span>
+          </button>
+          <!-- Usuário -->
+          <div class="user-menu">
+            <button class="btn-icon" onclick="toggleUserMenu()" id="userBtn" title="Minha conta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </button>
+            <div class="user-drop" id="userDrop">
+              <div id="userDropGuest">
+                <a href="login.html" class="user-drop-link">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                  Entrar
+                </a>
+                <a href="register.html" class="user-drop-link">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                  Criar conta
+                </a>
+              </div>
+              <div id="userDropLogged" style="display:none">
+                <div class="user-drop-header">
+                  <div class="user-drop-name" id="userDropName">Usuário</div>
+                  <div class="user-drop-email" id="userDropEmail"></div>
+                </div>
+                <a href="orders.html" class="user-drop-link">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6" y2="6"/><line x1="6" y1="18" x2="6" y2="18"/></svg>
+                  Meus Pedidos
+                </a>
+                <a href="wishlist.html" class="user-drop-link">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  Favoritos
+                </a>
+                <a href="profile.html" class="user-drop-link">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  Meu Perfil
+                </a>
+                <hr>
+                <div class="user-drop-admin">
+                  <a href="admin/index.html" class="user-drop-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                    Painel Admin
+                  </a>
+                </div>
+                <hr>
+                <button class="user-drop-link danger" onclick="logout()" style="width:100%;text-align:left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                  Sair
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Burger -->
+          <button class="burger" onclick="toggleMobileNav()" id="burger" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO SLIDER -->
+<section class="hero" id="hero">
+  <div class="hero-track" id="heroTrack">
+    <!-- Slide 1 -->
+    <div class="hero-slide" style="background:linear-gradient(135deg,#006064 0%,#00838F 40%,#00BCD4 100%)">
+      <div class="container">
+        <div class="hero-content slide-up">
+          <div class="hero-eyebrow">✨ Coleção Primavera 2025</div>
+          <h1 class="hero-title">Estilo que<br><em>te define</em></h1>
+          <p class="hero-desc">Descubra as últimas tendências em moda, tecnologia e estilo de vida com os melhores preços do Brasil.</p>
+          <div class="hero-actions">
+            <a href="products.html" class="btn btn-white btn-lg">Explorar agora</a>
+            <a href="products.html?sale=flash" class="btn btn-outline btn-lg" style="border-color:rgba(255,255,255,.5);color:#fff">⚡ Ver ofertas</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><strong>500K+</strong><span>Clientes felizes</span></div>
+            <div class="hero-stat"><strong>70%</strong><span>OFF em promoções</span></div>
+            <div class="hero-stat"><strong>4.9★</strong><span>Avaliação média</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-float f1">
+            <span class="hero-float-icon">⚡</span>
+            <div class="hero-float-text">Flash Sale<br><strong>-50% OFF</strong></div>
+          </div>
+          <div class="hero-img-wrap"><div class="hero-placeholder-figure"></div></div>
+          <div class="hero-float f2">
+            <span class="hero-float-icon">🚚</span>
+            <div class="hero-float-text">Frete Grátis<br><span>Acima de R$99</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Slide 2 -->
+    <div class="hero-slide" style="background:linear-gradient(135deg,#004D40 0%,#00695C 50%,#00BFA5 100%)">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-eyebrow">📱 Tech & Gadgets</div>
+          <h1 class="hero-title">Tecnologia<br><em>acessível</em></h1>
+          <p class="hero-desc">Smartphones, notebooks e acessórios com garantia oficial e parcelamento em até 12x sem juros.</p>
+          <div class="hero-actions">
+            <a href="products.html?cat=tech" class="btn btn-white btn-lg">Ver gadgets</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Slide 3 -->
+    <div class="hero-slide" style="background:linear-gradient(135deg,#880E4F 0%,#C2185B 50%,#E91E63 100%)">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-eyebrow">💄 Beauty & Care</div>
+          <h1 class="hero-title">Beleza<br><em>autêntica</em></h1>
+          <p class="hero-desc">As melhores marcas de cosméticos e cuidados pessoais com entrega expressa para todo o Brasil.</p>
+          <div class="hero-actions">
+            <a href="products.html?cat=beleza" class="btn btn-white btn-lg">Ver coleção</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="hero-arrow hero-prev" onclick="heroSlide(-1)">&#8249;</button>
+  <button class="hero-arrow hero-next" onclick="heroSlide(1)">&#8250;</button>
+  <div class="hero-dots" id="heroDots">
+    <div class="hero-dot active" onclick="goHeroSlide(0)"></div>
+    <div class="hero-dot" onclick="goHeroSlide(1)"></div>
+    <div class="hero-dot" onclick="goHeroSlide(2)"></div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip container" style="margin-top:0">
+  <div class="trust-item">
+    <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+    <div class="trust-text"><strong>Frete Expresso</strong><span>Entrega em 24–48h</span></div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+    <div class="trust-text"><strong>Pagamento Seguro</strong><span>SSL 256-bit · Pix, Cartão, Boleto</span></div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.51"/></svg></div>
+    <div class="trust-text"><strong>30 dias de troca</strong><span>Devolução gratuita</span></div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+    <div class="trust-text"><strong>Compra 100% segura</strong><span>Suporte 24/7 via WhatsApp</span></div>
+  </div>
+</div>
+
+<!-- CATEGORIAS -->
+<section class="categories-section">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">Explorar <span>categorias</span></h2>
+      <a href="products.html" class="view-all">Ver tudo →</a>
+    </div>
+    <div class="categories-grid" id="categoriesGrid">
+      <!-- Geradas por JS -->
+    </div>
+  </div>
+</section>
+
+<!-- FLASH SALE -->
+<section class="flash-section">
+  <div class="container">
+    <div class="flash-bg">
+      <div class="flash-header">
+        <h2 class="flash-title">⚡ Flash Sale</h2>
+        <div class="countdown">
+          <div class="cdown-box"><span class="cdown-num" id="ch">05</span><span class="cdown-label">horas</span></div>
+          <span class="cdown-sep">:</span>
+          <div class="cdown-box"><span class="cdown-num" id="cm">23</span><span class="cdown-label">min</span></div>
+          <span class="cdown-sep">:</span>
+          <div class="cdown-box"><span class="cdown-num" id="cs">47</span><span class="cdown-label">seg</span></div>
+        </div>
+        <a href="products.html?sale=flash" class="view-all light">Ver todas →</a>
+      </div>
+      <div class="products-scroll" id="flashSaleContainer"></div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTAQUE -->
+<section style="padding:56px 0">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">Produtos <span>em destaque</span></h2>
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="filterFeatured('all',this)">Todos</button>
+        <button class="filter-tab" onclick="filterFeatured('novo',this)">Novidades</button>
+        <button class="filter-tab" onclick="filterFeatured('popular',this)">Populares</button>
+        <button class="filter-tab" onclick="filterFeatured('oferta',this)">Ofertas</button>
+      </div>
+    </div>
+    <div class="products-grid" id="featuredGrid"></div>
+    <div class="load-more-wrap">
+      <button class="btn-load-more" id="loadMoreBtn" onclick="loadMore()">Carregar mais produtos</button>
+    </div>
+  </div>
+</section>
+
+<!-- BANNERS PROMO -->
+<section style="padding:0 0 56px">
+  <div class="container">
+    <div class="promo-grid">
+      <div class="promo-card" style="background:linear-gradient(135deg,#004D40,#0097A7)">
+        <span class="promo-tag">📱 Exclusivo App</span>
+        <h3>15% extra na primeira compra pelo app</h3>
+        <p>Baixe o CyanShop e aproveite ofertas exclusivas para celular</p>
+        <div class="app-btns">
+          <button class="app-btn" onclick="showToast('📦','Redirecionando para Google Play...','Aguarde um momento','info')">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.31.17.65.24 1 .22l11.54-11.54L12 8.71 3.18 23.76zM20.65 9.19l-2.71-1.56-3.49 3.49 3.49 3.49 2.73-1.57a1.57 1.57 0 0 0 0-2.73l-.02-.12zM2.18.46A1.31 1.31 0 0 0 2 1.15v21.7a1.31 1.31 0 0 0 .18.69L13.71 12 2.18.46zM15.73 12l-3.49-3.49L3.18.23c.11-.01.22.01.32.06L15.73 12z"/></svg>
+            Google Play
+          </button>
+          <button class="app-btn" onclick="showToast('🍎','Redirecionando para App Store...','Aguarde um momento','info')">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            App Store
+          </button>
+        </div>
+        <div class="promo-phone">
+          <div class="promo-phone-screen" style="background:var(--primary-soft);display:flex;align-items:center;justify-content:center;font-size:24px">📦</div>
+        </div>
+      </div>
+      <div class="promo-sm-grid">
+        <div class="promo-card promo-sm" style="background:linear-gradient(135deg,#E91E63,#C2185B)">
+          <span class="promo-tag">👗 Moda</span>
+          <h3>Até 70% OFF em roupas</h3>
+          <a href="products.html?cat=feminino&sale=1" class="btn btn-white btn-sm" style="margin-top:12px">Comprar agora</a>
+        </div>
+        <div class="promo-card promo-sm" style="background:linear-gradient(135deg,#E65100,#FF6F00)">
+          <span class="promo-tag">📱 Tech</span>
+          <h3>Gadgets a partir de R$29</h3>
+          <a href="products.html?cat=tech" class="btn btn-white btn-sm" style="margin-top:12px">Ver gadgets</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISTOS RECENTEMENTE -->
+<section id="recentSection" style="padding:0 0 56px;display:none">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">Vistos <span>recentemente</span></h2>
+      <button class="view-all" onclick="clearRecent()">Limpar</button>
+    </div>
+    <div class="products-scroll" id="recentGrid"></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="container newsletter-inner">
+    <div>
+      <h2>Não perca nenhuma oferta! 🔔</h2>
+      <p>Cadastre seu e-mail e receba cupons exclusivos e alertas de promoção</p>
+    </div>
+    <form class="newsletter-form" onsubmit="subscribeEmail(event)">
+      <input type="email" placeholder="seu@email.com.br" required>
+      <button type="submit" class="btn btn-primary">Quero receber</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <div class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+          CyanShop
+        </a>
+        <p>A plataforma de compras online mais segura e completa do Brasil. Moda, Tech e muito mais com os melhores preços.</p>
+        <div class="footer-social">
+          <a href="#" title="Instagram">📸</a>
+          <a href="#" title="TikTok">🎵</a>
+          <a href="#" title="Facebook">👤</a>
+          <a href="#" title="YouTube">▶️</a>
+          <a href="#" title="Twitter/X">🐦</a>
+        </div>
+        <div class="footer-pay">
+          <span class="pay-chip">PIX</span><span class="pay-chip">Visa</span>
+          <span class="pay-chip">Master</span><span class="pay-chip">Amex</span>
+          <span class="pay-chip">Elo</span><span class="pay-chip">Boleto</span>
+          <span class="pay-chip">MP</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <a href="#">Sobre nós</a>
+        <a href="#">Trabalhe conosco</a>
+        <a href="#">Blog</a>
+        <a href="#">Imprensa</a>
+        <a href="#">Afiliados</a>
+        <a href="#">Investidores</a>
+      </div>
+      <div class="footer-col">
+        <h4>Ajuda</h4>
+        <a href="#">Central de ajuda</a>
+        <a href="#">Rastrear pedido</a>
+        <a href="#">Trocas e devoluções</a>
+        <a href="#">Garantia</a>
+        <a href="#">Contato</a>
+        <a href="#">WhatsApp</a>
+      </div>
+      <div class="footer-col">
+        <h4>Vendedor</h4>
+        <a href="#">Vender no CyanShop</a>
+        <a href="#">Centro do vendedor</a>
+        <a href="#">Regras de venda</a>
+        <a href="#">API para lojistas</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Termos de uso</a>
+        <a href="#">Privacidade</a>
+        <a href="#">Cookies</a>
+        <a href="#">LGPD</a>
+        <a href="#">Código de conduta</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 CyanShop Comércio Digital Ltda · CNPJ 00.000.000/0001-00</span>
+      <div style="display:flex;gap:20px">
+        <a href="#">Termos</a>
+        <a href="#">Privacidade</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-head">
+    <h3>Meu Carrinho <span id="cartCountLabel" style="color:var(--text-muted);font-size:.9rem">(0)</span></h3>
+    <button class="cart-close" onclick="toggleCart()">×</button>
+  </div>
+  <div class="cart-items" id="cartItemsList"></div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="cart-coupon">
+      <input type="text" id="couponInput" placeholder="Código de cupom">
+      <button onclick="applyCoupon()">Aplicar</button>
+    </div>
+    <div class="cart-summary-row"><span>Subtotal</span><span class="val" id="cartSubtotal">R$0,00</span></div>
+    <div class="cart-summary-row"><span>Frete</span><span class="val" id="cartFreight" style="color:var(--success)">Grátis</span></div>
+    <div id="cartDiscountRow" class="cart-summary-row" style="display:none"><span>Desconto</span><span class="val" id="cartDiscount" style="color:var(--error)"></span></div>
+    <div class="cart-summary-row total-row"><span>Total</span><span class="val" id="cartTotal">R$0,00</span></div>
+    <button class="btn-checkout-main" onclick="goToCheckout()">🔒 Finalizar compra</button>
+    <button class="btn-keep-shopping" onclick="toggleCart()">← Continuar comprando</button>
+  </div>
+</aside>
+
+<!-- QUICK VIEW MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeQuickView(event)">
+  <div class="quick-view" id="quickView">
+    <button class="modal-close-btn" onclick="closeQuickView()">×</button>
+    <div id="quickViewContent"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- COOKIE BAR -->
+<div class="cookie-bar" id="cookieBar">
+  <p>🍪 Usamos cookies para melhorar sua experiência. Ao continuar, você concorda com nossa <a href="#">Política de Privacidade</a> e com a <a href="#">LGPD</a>.</p>
+  <div class="cookie-btns">
+    <button class="accept" onclick="acceptCookies()">Aceitar tudo</button>
+    <button class="decline" onclick="document.getElementById('cookieBar').remove()">Só essenciais</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

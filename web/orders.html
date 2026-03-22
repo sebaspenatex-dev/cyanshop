@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meus Pedidos — CyanShop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.orders-page { max-width:800px; margin:0 auto; padding:40px 20px 80px; }
+.page-header-inner { display:flex; align-items:center; gap:16px; margin-bottom:28px; }
+.page-header-inner h1 { font-size:1.8rem; font-weight:800; }
+.order-filter-tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px; }
+.order-card { background:#fff; border:1px solid var(--border); border-radius:var(--radius-lg); margin-bottom:16px; overflow:hidden; transition:box-shadow var(--t2); }
+.order-card:hover { box-shadow:var(--shadow-md); }
+.order-card-head { display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid var(--border-soft); background:var(--bg-muted); flex-wrap:wrap; gap:10px; }
+.order-num { font-size:14px; font-weight:800; color:var(--primary-dark); }
+.order-date { font-size:12px; color:var(--text-muted); }
+.order-status { display:inline-flex; align-items:center; gap:6px; padding:4px 12px; border-radius:var(--radius-full); font-size:12px; font-weight:700; }
+.s-pendente    { background:#FFF3E0; color:#E65100; }
+.s-processando { background:#E8F5E9; color:#2E7D32; }
+.s-pago        { background:#E8F5E9; color:#2E7D32; }
+.s-separando   { background:#EFF6FF; color:#1D4ED8; }
+.s-enviado     { background:#E8F5E9; color:#065F46; }
+.s-entregue    { background:#ECFDF5; color:#065F46; }
+.s-cancelado   { background:#FEF2F2; color:#DC2626; }
+.order-card-body { padding:16px 20px; }
+.order-items-preview { display:flex; gap:10px; margin-bottom:14px; }
+.order-item-thumb { width:56px; height:56px; background:var(--bg-muted); border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center; font-size:1.8rem; flex-shrink:0; border:1px solid var(--border); }
+.order-item-thumb img { width:100%; height:100%; object-fit:cover; border-radius:var(--radius-md); }
+.order-more { width:56px; height:56px; background:var(--primary-soft); border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; color:var(--primary); border:1px dashed var(--primary); flex-shrink:0; }
+.order-card-foot { display:flex; align-items:center; justify-content:space-between; padding:14px 20px; border-top:1px solid var(--border-soft); flex-wrap:wrap; gap:10px; }
+.order-total-line { font-size:15px; font-weight:800; }
+.order-total-line span { color:var(--primary-dark); font-size:18px; }
+.order-actions { display:flex; gap:8px; }
+.order-action-btn { padding:8px 16px; border-radius:var(--radius-full); border:1.5px solid var(--border); font-size:13px; font-weight:600; color:var(--text-muted); transition:all var(--t2); }
+.order-action-btn:hover { border-color:var(--primary); color:var(--primary); }
+.order-action-btn.primary { background:var(--primary); color:#fff; border-color:var(--primary); }
+.order-action-btn.primary:hover { background:var(--primary-dark); }
+.tracking-bar { background:var(--bg-muted); border-radius:var(--radius-md); padding:12px 16px; margin-bottom:10px; }
+.tracking-steps { display:flex; align-items:center; gap:0; }
+.t-step { display:flex; flex-direction:column; align-items:center; gap:4px; flex:1; }
+.t-dot { width:24px; height:24px; border-radius:50%; background:var(--n200); display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:800; color:var(--n500); position:relative; z-index:2; }
+.t-dot.done { background:var(--primary); color:#fff; }
+.t-line { flex:1; height:2px; background:var(--n200); margin-top:11px; }
+.t-line.done { background:var(--primary); }
+.t-lbl { font-size:9px; font-weight:600; color:var(--n400); text-align:center; }
+.t-lbl.done { color:var(--primary); }
+.empty-state { text-align:center; padding:60px 20px; color:var(--text-muted); }
+.empty-state .icon { font-size:4rem; margin-bottom:16px; }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+        CyanShop
+      </a>
+      <nav class="main-nav" id="mainNav">
+        <a href="products.html" class="nav-link">Produtos</a>
+        <a href="products.html?sale=flash" class="nav-link" style="color:var(--error);font-weight:700">⚡ Ofertas</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn-icon" onclick="toggleCart()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="badge" id="cartBadge"></span>
+        </button>
+        <button class="burger" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="orders-page">
+    <div class="page-header-inner">
+      <a href="index.html" style="color:var(--text-muted);font-size:20px">←</a>
+      <h1>Meus Pedidos</h1>
+    </div>
+
+    <div class="order-filter-tabs">
+      <button class="filter-tab active" onclick="filterOrders('all',this)">Todos</button>
+      <button class="filter-tab" onclick="filterOrders('pendente',this)">Pendentes</button>
+      <button class="filter-tab" onclick="filterOrders('enviado',this)">Em trânsito</button>
+      <button class="filter-tab" onclick="filterOrders('entregue',this)">Entregues</button>
+      <button class="filter-tab" onclick="filterOrders('cancelado',this)">Cancelados</button>
+    </div>
+
+    <div id="ordersList"></div>
+  </div>
+</main>
+
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-head"><h3>Meu Carrinho</h3><button class="cart-close" onclick="toggleCart()">×</button></div>
+  <div class="cart-items" id="cartItemsList"></div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="cart-summary-row total-row"><span>Total</span><span class="val" id="cartTotal">R$0,00</span></div>
+    <button class="btn-checkout-main" onclick="goToCheckout()">🔒 Finalizar compra</button>
+  </div>
+</aside>
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+// Dados mock + localStorage
+const MOCK_ORDERS = [
+  { id:'CS001', order_number:'CS-8801', status:'entregue', created_at:'2025-01-15T10:00:00Z', total:287.40, freight_type:'expresso', pm:'pix',
+    items:[{emoji:'👗',name:'Vestido Floral Verão',qty:1},{emoji:'👟',name:'Tênis Urban Runner',qty:1}] },
+  { id:'CS002', order_number:'CS-8800', status:'enviado', created_at:'2025-01-18T14:30:00Z', total:1799.90, freight_type:'expresso', pm:'credit',
+    tracking:'BR1234567890BR', items:[{emoji:'📱',name:'Smartphone Galaxy A55',qty:1}] },
+  { id:'CS003', order_number:'CS-8799', status:'pago', created_at:'2025-01-20T09:15:00Z', total:349.80, freight_type:'gratis', pm:'boleto',
+    items:[{emoji:'💄',name:'Kit Maquiagem 24 Itens',qty:1},{emoji:'🌹',name:'Perfume Bloom Rosê',qty:1}] },
+  { id:'CS004', order_number:'CS-8798', status:'pendente', created_at:'2025-01-21T16:45:00Z', total:599.90, freight_type:'normal', pm:'pix',
+    items:[{emoji:'🎧',name:'Headphone Bluetooth Pro X',qty:1}] },
+];
+
+const STATUS_STEPS = {
+  'pendente':    1, 'processando': 1, 'pago': 2,
+  'separando':   2, 'enviado':     3, 'entregue': 4, 'cancelado': 0,
+};
+const STATUS_LABELS = {
+  pendente:'Pendente', processando:'Processando', pago:'Pago',
+  separando:'Separando', enviado:'Enviado', entregue:'Entregue', cancelado:'Cancelado',
+};
+
+let currentFilter = 'all';
+
+document.addEventListener('DOMContentLoaded', () => {
+  const lsOrders = JSON.parse(localStorage.getItem('cs_orders') || '[]');
+  renderOrders([...lsOrders.map(o => ({ ...o, order_number: o.id, items: o.items || [] })), ...MOCK_ORDERS]);
+});
+
+function filterOrders(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const lsOrders = JSON.parse(localStorage.getItem('cs_orders') || '[]');
+  renderOrders([...lsOrders.map(o => ({ ...o, order_number: o.id, items: o.items || [] })), ...MOCK_ORDERS]);
+}
+
+function renderOrders(orders) {
+  const list   = document.getElementById('ordersList');
+  const filtered = currentFilter === 'all' ? orders : orders.filter(o => o.status === currentFilter);
+
+  if (!filtered.length) {
+    list.innerHTML = `<div class="empty-state"><div class="icon">📦</div><p>Nenhum pedido encontrado.</p><a href="index.html" class="btn btn-primary" style="margin-top:16px;display:inline-flex">Começar a comprar</a></div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(order => {
+    const step     = STATUS_STEPS[order.status] || 0;
+    const steps    = ['Pedido','Pago','Enviado','Entregue'];
+    const trackSteps = steps.map((s, i) => `
+      <div class="t-step">
+        <div class="t-dot ${i < step || (i===0&&step>0) ? 'done' : ''}">${i < step ? '✓' : i+1}</div>
+        <div class="t-lbl ${i < step ? 'done' : ''}">${s}</div>
+      </div>
+      ${i < steps.length-1 ? `<div class="t-line ${i < step-1 ? 'done' : ''}"></div>` : ''}
+    `).join('');
+
+    const thumbs = (order.items || []).slice(0,3).map(item =>
+      `<div class="order-item-thumb">${item.emoji || '📦'}</div>`
+    ).join('');
+    const extra = (order.items?.length || 0) > 3
+      ? `<div class="order-more">+${order.items.length - 3}</div>` : '';
+
+    const pmLabels = { pix:'PIX ⚡', credit:'Cartão 💳', boleto:'Boleto 📄', mp:'MercadoPago 🔵' };
+
+    return `
+    <div class="order-card">
+      <div class="order-card-head">
+        <div>
+          <div class="order-num">${order.order_number}</div>
+          <div class="order-date">${window.fmtDate ? fmtDate(order.created_at) : new Date(order.created_at).toLocaleDateString('pt-BR')} · ${pmLabels[order.pm] || ''}</div>
+        </div>
+        <span class="order-status s-${order.status}">${STATUS_LABELS[order.status] || order.status}</span>
+      </div>
+      <div class="order-card-body">
+        ${order.status !== 'cancelado' ? `<div class="tracking-bar"><div class="tracking-steps">${trackSteps}</div></div>` : ''}
+        ${order.tracking ? `<div style="font-size:12px;color:var(--text-muted);margin-bottom:10px">📦 Rastreio: <a href="https://rastreamento.correios.com.br/app/index.php?objetos=${order.tracking}" target="_blank" style="color:var(--primary);font-weight:700">${order.tracking}</a></div>` : ''}
+        <div class="order-items-preview">${thumbs}${extra}</div>
+        <div style="font-size:13px;color:var(--text-muted)">${(order.items||[]).map(i=>`${i.qty||1}× ${i.name||i.product_name||'Produto'}`).slice(0,2).join(' · ')}${(order.items?.length||0)>2?` e mais ${order.items.length-2}`:''}</div>
+      </div>
+      <div class="order-card-foot">
+        <div class="order-total-line">Total: <span>${BR.format(order.total || 0)}</span></div>
+        <div class="order-actions">
+          ${order.status === 'entregue' ? `<button class="order-action-btn" onclick="showToast('⭐','Avaliar','Deixe sua avaliação','info')">⭐ Avaliar</button>` : ''}
+          ${order.status === 'pendente' ? `<button class="order-action-btn" onclick="showToast('❌','Cancelar','Pedido cancelado','warning')">Cancelar</button>` : ''}
+          <button class="order-action-btn primary" onclick="showToast('📦','Detalhes','Ver em breve','info')">Ver detalhes</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+window.fmtDate = (d) => new Date(d).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'});
+</script>
+</body>
+</html>

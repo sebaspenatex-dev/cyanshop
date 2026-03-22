@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedido Confirmado! — CyanShop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.success-page { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px 20px; background:var(--bg-muted); }
+.success-card { background:#fff; border-radius:var(--radius-xl); padding:48px 48px; max-width:580px; width:100%; text-align:center; box-shadow:var(--shadow-xl); border:1px solid var(--border); }
+.success-icon { width:96px; height:96px; border-radius:50%; background:var(--success-bg); display:flex; align-items:center; justify-content:center; margin:0 auto 24px; animation:popIn .5s var(--ease) both; }
+@keyframes popIn { from{transform:scale(0);opacity:0} 60%{transform:scale(1.15)} to{transform:scale(1);opacity:1} }
+.success-icon svg { color:var(--success); width:48px; height:48px; }
+.success-title { font-size:2rem; font-weight:900; margin-bottom:10px; }
+.success-sub { color:var(--text-muted); font-size:1rem; line-height:1.6; margin-bottom:28px; }
+.order-id { display:inline-block; background:var(--primary-soft); color:var(--primary-dark); padding:8px 20px; border-radius:var(--radius-full); font-size:1rem; font-weight:800; margin-bottom:28px; }
+.steps-track { display:flex; align-items:flex-start; justify-content:center; gap:0; margin-bottom:32px; }
+.track-step { display:flex; flex-direction:column; align-items:center; gap:6px; flex:1; }
+.track-dot { width:36px; height:36px; border-radius:50%; background:var(--primary); display:flex; align-items:center; justify-content:center; font-size:16px; color:#fff; position:relative; z-index:2; }
+.track-dot.pending { background:var(--n200); }
+.track-dot.pending svg { color:var(--n400); }
+.track-line { flex:1; height:3px; background:var(--n200); margin-top:17px; }
+.track-line.done { background:var(--primary); }
+.track-label { font-size:11px; font-weight:600; color:var(--text-muted); text-align:center; }
+.track-label.active { color:var(--primary); }
+.info-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:28px; text-align:left; }
+.info-box { background:var(--bg-muted); border-radius:var(--radius-md); padding:14px 16px; border:1px solid var(--border); }
+.info-box label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted); display:block; margin-bottom:4px; }
+.info-box span { font-size:14px; font-weight:700; color:var(--text); }
+.success-actions { display:flex; flex-direction:column; gap:10px; }
+.confetti-wrap { position:fixed; inset:0; pointer-events:none; z-index:999; overflow:hidden; }
+.confetti-piece { position:absolute; top:-20px; width:10px; height:10px; border-radius:2px; animation:fall linear infinite; }
+@keyframes fall { to { transform:translateY(110vh) rotate(720deg); } }
+@media (max-width:520px) { .success-card{padding:32px 20px} .info-grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<!-- CONFETTI -->
+<div class="confetti-wrap" id="confetti"></div>
+
+<!-- HEADER MINIMAL -->
+<div style="position:fixed;top:0;left:0;right:0;background:#fff;border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;justify-content:center;z-index:10">
+  <a href="index.html" class="logo" style="font-family:var(--font-display);font-size:1.2rem;font-weight:800;color:var(--primary-dark);display:flex;align-items:center;gap:8px">
+    <div style="width:30px;height:30px;background:var(--primary);border-radius:7px;display:flex;align-items:center;justify-content:center">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    CyanShop
+  </a>
+</div>
+
+<div class="success-page" style="padding-top:80px">
+  <div class="success-card">
+    <div class="success-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+    </div>
+
+    <h1 class="success-title">Pedido confirmado! 🎉</h1>
+    <p class="success-sub">Seu pedido foi recebido e está sendo processado.<br>Você receberá atualizações no e-mail cadastrado.</p>
+
+    <div class="order-id" id="orderIdDisplay">Carregando...</div>
+
+    <!-- TRACKING STEPS -->
+    <div class="steps-track">
+      <div class="track-step">
+        <div class="track-dot">✓</div>
+        <div class="track-label active">Pedido<br>confirmado</div>
+      </div>
+      <div class="track-line done"></div>
+      <div class="track-step">
+        <div class="track-dot" id="stepPago" style="background:var(--n200)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9E9E9E" stroke-width="2.5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <div class="track-label" id="labelPago">Pagamento<br>aprovado</div>
+      </div>
+      <div class="track-line" id="line2"></div>
+      <div class="track-step">
+        <div class="track-dot" style="background:var(--n200)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9E9E9E" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div class="track-label">Em<br>trânsito</div>
+      </div>
+      <div class="track-line"></div>
+      <div class="track-step">
+        <div class="track-dot" style="background:var(--n200)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9E9E9E" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        </div>
+        <div class="track-label">Entregue</div>
+      </div>
+    </div>
+
+    <!-- INFO DO PEDIDO -->
+    <div class="info-grid" id="orderInfo">
+      <div class="info-box">
+        <label>Forma de pagamento</label>
+        <span id="infoPayment">—</span>
+      </div>
+      <div class="info-box">
+        <label>Total do pedido</label>
+        <span id="infoTotal" style="color:var(--primary-dark)">—</span>
+      </div>
+      <div class="info-box">
+        <label>Prazo de entrega</label>
+        <span id="infoDeadline">5–7 dias úteis</span>
+      </div>
+      <div class="info-box">
+        <label>Data do pedido</label>
+        <span id="infoDate">—</span>
+      </div>
+    </div>
+
+    <!-- PIX: mostrar código se pagamento for PIX -->
+    <div id="pixSection" style="display:none;margin-bottom:20px">
+      <div style="background:var(--warning-bg);border:1.5px solid var(--warning);border-radius:var(--radius-md);padding:16px;text-align:left">
+        <div style="font-weight:700;color:var(--warning);margin-bottom:8px">⏳ Aguardando pagamento PIX</div>
+        <div style="font-size:13px;color:var(--text-muted);margin-bottom:10px">Seu pedido será confirmado automaticamente após o pagamento.</div>
+        <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px;font-size:11px;font-family:monospace;word-break:break-all;color:var(--text);margin-bottom:10px" id="pixDisplayCode"></div>
+        <button onclick="copyPixCode()" style="background:var(--warning);color:#fff;padding:9px 20px;border-radius:var(--radius-full);font-weight:700;font-size:13px;transition:all .2s">
+          📋 Copiar código PIX
+        </button>
+      </div>
+    </div>
+
+    <!-- AÇÕES -->
+    <div class="success-actions">
+      <a href="orders.html" class="btn btn-primary btn-lg">📦 Ver meus pedidos</a>
+      <a href="index.html" class="btn btn-ghost">← Continuar comprando</a>
+    </div>
+
+    <!-- INDICAÇÃO -->
+    <div style="margin-top:28px;padding-top:20px;border-top:1px solid var(--border)">
+      <div style="font-size:13px;color:var(--text-muted);margin-bottom:12px">Compartilhe e ganhe R$10 de crédito</div>
+      <div style="display:flex;gap:10px;justify-content:center">
+        <button onclick="shareWhatsApp()" style="background:#25D366;color:#fff;padding:9px 16px;border-radius:var(--radius-full);font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;transition:all .2s;transform:scale(1)" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+          💬 WhatsApp
+        </button>
+        <button onclick="copyReferral()" style="border:1.5px solid var(--border);padding:9px 16px;border-radius:var(--radius-full);font-size:13px;font-weight:700;color:var(--text-muted);transition:all .2s" onmouseover="this.style.borderColor='var(--primary)';this.style.color='var(--primary)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-muted)'">
+          🔗 Copiar link
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+const params  = new URLSearchParams(location.search);
+const orderId = params.get('id') || ('CS' + Date.now());
+
+/* ── CARREGAR DADOS DO PEDIDO ── */
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('orderIdDisplay').textContent = `Pedido #${orderId}`;
+  document.getElementById('infoDate').textContent = new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'});
+
+  // Tentar carregar pedido do localStorage
+  const orders = JSON.parse(localStorage.getItem('cs_orders') || '[]');
+  const order  = orders.find(o => o.id === orderId) || orders[0];
+
+  if (order) {
+    const pmLabels = { pix:'PIX ⚡', credit:'Cartão de crédito 💳', boleto:'Boleto 📄', mp:'MercadoPago 🔵' };
+    document.getElementById('infoPayment').textContent = pmLabels[order.pm] || order.pm || '—';
+    document.getElementById('infoTotal').textContent   = BR.format(order.total || 0);
+
+    if (order.pm === 'pix') {
+      const pixEl = document.getElementById('pixSection');
+      pixEl.style.display = '';
+      document.getElementById('pixDisplayCode').textContent = '00020126580014BR.GOV.BCB.PIX0136cyanshop@banco.com.br5204000053039865802BR5924CYANSHOP COMERCIO DIGITAL6009SAO PAULO62070503***63041234';
+    }
+
+    if (['credit','mp'].includes(order.pm)) {
+      // Pagamento aprovado de imediato
+      document.getElementById('stepPago').style.background = 'var(--success)';
+      document.getElementById('stepPago').innerHTML = '✓';
+      document.getElementById('stepPago').style.color = '#fff';
+      document.getElementById('line2').style.background = 'var(--success)';
+      document.getElementById('labelPago').classList.add('active');
+    }
+  }
+
+  startConfetti();
+  // Limpar carrinho do localStorage
+  localStorage.removeItem('cs_cart');
+});
+
+/* ── CONFETTI ── */
+function startConfetti() {
+  const colors = ['#00BCD4','#26C6DA','#4DD0E1','#10B981','#F59E0B','#EF4444','#3B82F6'];
+  const wrap   = document.getElementById('confetti');
+  const N = 60;
+  for (let i = 0; i < N; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.cssText = `
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      width:${6 + Math.random()*8}px;
+      height:${6 + Math.random()*8}px;
+      border-radius:${Math.random()>0.5?'50%':'2px'};
+      animation-duration:${2.5+Math.random()*3}s;
+      animation-delay:${Math.random()*2.5}s;
+      opacity:${0.5+Math.random()*.5};
+      transform:rotate(${Math.random()*360}deg);
+    `;
+    wrap.appendChild(el);
+  }
+  setTimeout(() => wrap.remove(), 6000);
+}
+
+/* ── PIX ── */
+function copyPixCode() {
+  const code = document.getElementById('pixDisplayCode')?.textContent;
+  if (code) {
+    navigator.clipboard.writeText(code).then(() => showToast('📋','Copiado!','Código PIX copiado','success'));
+  }
+}
+
+/* ── COMPARTILHAR ── */
+function shareWhatsApp() {
+  const text = encodeURIComponent(`Comprei no CyanShop e amei! 🛍️ Use meu link e ganhe desconto: ${location.origin}?ref=meu_codigo`);
+  window.open(`https://wa.me/?text=${text}`, '_blank');
+}
+function copyReferral() {
+  const link = `${location.origin}?ref=meu_codigo`;
+  navigator.clipboard.writeText(link).then(() => showToast('🔗','Link copiado!','Compartilhe com seus amigos','success'));
+}
+</script>
+</body>
+</html>

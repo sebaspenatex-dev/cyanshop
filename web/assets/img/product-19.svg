@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E3F2FD"/>
+      <stop offset="100%" stop-color="#E3F2FD" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D47A1" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0D47A1" stop-opacity="0.04"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0D47A1" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="400" height="400" fill="url(#bgGrad)"/>
+  
+  <!-- Decorative circles -->
+  <circle cx="340" cy="60" r="80" fill="#0D47A1" opacity="0.06"/>
+  <circle cx="60" cy="340" r="60" fill="#0D47A1" opacity="0.05"/>
+  
+  <!-- Product shape -->
+  <g filter="url(#shadow)">
+    
+    <!-- Case -->
+    <rect x="120" y="100" width="160" height="130" rx="30" fill="#0D47A1" opacity=".8"/>
+    <rect x="127" y="107" width="146" height="116" rx="25" fill="#0D47A1" opacity=".4"/>
+    <!-- Earbuds inside -->
+    <circle cx="165" cy="165" r="35" fill="#0D47A1" opacity=".9"/>
+    <circle cx="235" cy="165" r="35" fill="#0D47A1" opacity=".9"/>
+    <circle cx="165" cy="165" r="22" fill="#0D47A1" opacity=".5"/>
+    <circle cx="235" cy="165" r="22" fill="#0D47A1" opacity=".5"/>
+    <circle cx="165" cy="165" r="10" fill="white" opacity=".3"/>
+    <circle cx="235" cy="165" r="10" fill="white" opacity=".3"/>
+    <!-- Charging indicator -->
+    <rect x="188" y="223" width="24" height="7" rx="3" fill="#0D47A1" opacity=".5"/>
+    <!-- Single earbud below -->
+    <circle cx="200" cy="290" r="42" fill="#0D47A1" opacity=".7"/>
+    <circle cx="200" cy="290" r="28" fill="#0D47A1" opacity=".4"/>
+    <circle cx="200" cy="290" r="14" fill="white" opacity=".25"/>
+  </g>
+  
+  <!-- Label chip -->
+  <rect x="14" y="14" width="76" height="26" rx="13" fill="#0D47A1" opacity="0.9"/>
+  <text x="42" y="31" text-anchor="middle" font-size="11" fill="white" font-family="system-ui, sans-serif" font-weight="700">AirPods</text>
+</svg>
